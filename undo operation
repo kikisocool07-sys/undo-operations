@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <string.h>
+
+char stack[100][50];
+int top = -1;
+
+void performAction(char action[]) {
+    if (top == 99) {
+        printf("Stack is full!\n");
+        return;
+    }
+
+    strcpy(stack[++top], action);
+    printf("Action performed: %s\n", action);
+}
+
+void undo() {
+    if (top == -1) {
+        printf("Nothing to undo!\n");
+    } else {
+        printf("Undo operation: %s\n", stack[top]);
+        top--;
+    }
+}
+
+int main() {
+    performAction("Insert data");
+    performAction("Delete data");
+    performAction("Update data");
+
+    undo();
+    undo();
+    undo();
+    undo();
+
+    return 0;
+}
